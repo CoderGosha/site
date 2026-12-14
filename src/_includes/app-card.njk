@@ -1,0 +1,22 @@
+{#- Карточка приложения: общие поля из site.apps, тексты из i18n.apps.items[app.id]. -#}
+{% macro appCard(app, text, ui) %}
+<article class="app-card">
+  <div class="app-top">
+    <img class="app-icon" src="{{ app.icon }}" alt="" width="60" height="60" loading="lazy" decoding="async">
+    <div>
+      <h3>{{ app.name }}</h3>
+      <p class="meta">{{ text.meta }}</p>
+    </div>
+  </div>
+  <p class="desc">{{ text.desc }}</p>
+  {%- if app.storeUrl %}
+  <a class="store-btn" href="{{ app.storeUrl }}">{{ ui.openInStore }} <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  {%- elif app.platforms %}
+  <ul class="platforms" aria-label="{{ ui.platformsLabel }}">
+    {%- for platform in app.platforms %}
+    <li>{{ platform }}</li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+</article>
+{% endmacro %}

@@ -1,0 +1,22 @@
+<header class="site-header">
+  <a class="brand" href="{{ lang.prefix }}/" aria-label="{{ t.person.name }}, {{ t.ui.homeLabel }}">
+    <span class="brand-logo" aria-hidden="true">{{ t.person.initials }}</span>
+    <span class="brand-copy">
+      <strong>{{ t.person.name }}</strong>
+      <em>{{ t.person.role }}</em>
+    </span>
+  </a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">{{ t.ui.menu }}</button>
+  <nav class="menu" id="site-menu" aria-label="{{ t.ui.navLabel }}">
+    {%- for item in t.nav %}
+    <a href="{{ lang.prefix }}/{{ item.path }}"{% if item.id == pageId %} aria-current="page"{% endif %}>{{ item.label }}</a>
+    {%- endfor %}
+    {%- for other in site.languages %}{% if other.code != lang.code %}
+    <a class="menu-lang" href="{{ other.prefix }}/{{ pagePath }}" hreflang="{{ other.hreflang }}" lang="{{ other.htmlLang }}">{{ other.label }}</a>
+    {%- endif %}{% endfor %}
+  </nav>
+  <button class="theme-toggle" type="button" aria-pressed="false" aria-label="{{ t.ui.themeToDark }}" title="{{ t.ui.themeToDark }}" data-label-dark="{{ t.ui.themeToDark }}" data-label-light="{{ t.ui.themeToLight }}">
+    <svg class="icon i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+    <svg class="icon i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+  </button>
+</header>

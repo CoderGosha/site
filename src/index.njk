@@ -1,0 +1,132 @@
+---
+pagination:
+  data: site.languages
+  size: 1
+  alias: lang
+  addAllPagesToCollections: true
+permalink: "{{ lang.prefix }}/{{ pagePath }}"
+layout: base.njk
+pageId: home
+pagePath: ""
+ogType: profile
+mainClass: home-main
+---
+{%- set t = i18n[lang.code] -%}
+{%- from "app-card.njk" import appCard -%}
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="kicker">{{ t.home.kicker }}</p>
+    <h1 id="hero-title">{{ t.home.title }}</h1>
+    <div class="accent-line" aria-hidden="true"></div>
+    <p class="lead">{{ t.home.lead }}</p>
+    <p class="lead">{{ t.home.leadMore }}</p>
+
+    <div class="action-row">
+      <a class="btn primary" href="{{ lang.prefix }}/writeme/">{{ t.ui.contact }}</a>
+      <a class="btn secondary" href="{{ lang.prefix }}/resume/">{{ t.nav[1].label }}</a>
+    </div>
+
+    <ul class="stats" aria-label="{{ t.ui.factsLabel }}">
+      {%- for stat in t.home.stats %}
+      <li><strong>{{ stat.value }}</strong><span>{{ stat.label }}</span></li>
+      {%- endfor %}
+    </ul>
+  </div>
+
+  <figure class="portrait">
+    <picture>
+      <source srcset="/img/portrait.avif" type="image/avif">
+      <source srcset="/img/portrait.webp" type="image/webp">
+      <img src="/img/portrait.jpg" alt="{{ t.person.portraitAlt }}" width="640" height="800" fetchpriority="high" decoding="async">
+    </picture>
+  </figure>
+</section>
+
+<section class="block" id="now" aria-labelledby="now-title">
+  <div class="block-head">
+    <p class="kicker">{{ t.now.kicker }}</p>
+    <h2 id="now-title">{{ t.now.title }}</h2>
+    <p class="lead">{{ t.now.lead }}</p>
+  </div>
+
+  <p class="group-label">{{ t.now.itemsLabel }}</p>
+  <div class="focus-grid">
+    {%- for item in t.now.items %}
+    <article class="focus-card">
+      <span class="index">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>
+      <h3>{{ item.title }}</h3>
+      <ul>
+        {%- for point in item.points %}
+        <li>{{ point }}</li>
+        {%- endfor %}
+      </ul>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="block" id="skills" aria-labelledby="skills-title">
+  <div class="block-head">
+    <p class="kicker">{{ t.skills.kicker }}</p>
+    <h2 id="skills-title">{{ t.skills.title }}</h2>
+  </div>
+
+  <article class="skills-feature">
+    <p class="kicker">{{ t.skills.feature.kicker }}</p>
+    <div>
+      <h3>{{ t.skills.feature.title }}</h3>
+      <p>{{ t.skills.feature.text }}</p>
+    </div>
+    <ul class="feature-points">
+      {%- for point in t.skills.feature.points %}
+      <li>{{ point }}</li>
+      {%- endfor %}
+    </ul>
+  </article>
+
+  <ul class="skills">
+    {%- for item in t.skills.items %}
+    <li><h3>{{ item.title }}</h3><p>{{ item.text }}</p></li>
+    {%- endfor %}
+  </ul>
+  <p class="stack-line">{{ t.skills.stack }}</p>
+</section>
+
+<section class="block" id="apps" aria-labelledby="apps-title">
+  <div class="block-head">
+    <p class="kicker">{{ t.apps.kicker }}</p>
+    <h2 id="apps-title">{{ t.apps.title }}</h2>
+    <p class="lead">{{ t.apps.lead }}</p>
+  </div>
+
+  <div class="apps">
+    {%- for app in site.apps %}
+    {{ appCard(app, t.apps.items[app.id], t.ui) }}
+    {%- endfor %}
+  </div>
+
+  <a class="more-link" href="{{ lang.prefix }}/projects/">{{ t.ui.allApps }}</a>
+</section>
+
+<section class="block" id="experience" aria-labelledby="experience-title">
+  <div class="block-head">
+    <p class="kicker">{{ t.experience.kicker }}</p>
+    <h2 id="experience-title">{{ t.experience.title }}</h2>
+  </div>
+
+  <ol class="timeline">
+    {%- for job in t.jobs %}
+    <li>
+      <span class="period">{{ job.period }}</span>
+      <h3>{{ job.name }} <span class="role">{{ job.role }}</span></h3>
+      <p>{{ job.summary }}</p>
+    </li>
+    {%- endfor %}
+  </ol>
+
+  <div class="action-row">
+    <a class="btn secondary" href="{{ lang.prefix }}/resume/">{{ t.ui.fullResume }}</a>
+    <a class="btn text" href="{{ site.resumePdf.url }}" download="{{ site.resumePdf.filename }}"{% if lang.code != site.resumePdf.lang %} hreflang="{{ site.resumePdf.lang }}"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>{{ t.ui.downloadPdf }}</a>
+  </div>
+</section>

@@ -1,0 +1,101 @@
+---
+pagination:
+  data: site.languages
+  size: 1
+  alias: lang
+  addAllPagesToCollections: true
+permalink: "{{ lang.prefix }}/{{ pagePath }}"
+layout: base.njk
+pageId: resume
+pagePath: "resume/"
+ogType: profile
+---
+{%- set t = i18n[lang.code] -%}
+
+<section class="resume-hero">
+  <div>
+    <p class="kicker">{{ t.resume.kicker }}</p>
+    <h1>{{ t.person.role }}</h1>
+    <div class="page-lead">
+      {%- for paragraph in t.resume.lead %}
+      <p class="lead">{{ paragraph }}</p>
+      {%- endfor %}
+    </div>
+    <div class="action-row">
+      <a class="btn primary" href="{{ site.resumePdf.url }}" download="{{ site.resumePdf.filename }}"{% if lang.code != site.resumePdf.lang %} hreflang="{{ site.resumePdf.lang }}"{% endif %}><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>{{ t.resume.pdfLabel }}</a>
+      <a class="btn secondary" href="{{ lang.prefix }}/writeme/">{{ t.ui.contact }}</a>
+    </div>
+  </div>
+
+  <dl class="facts-card">
+    {%- for fact in t.resume.facts %}
+    <div>
+      <dt>{{ fact.label }}</dt>
+      <dd>{{ fact.value }}</dd>
+    </div>
+    {%- endfor %}
+  </dl>
+</section>
+
+<div class="resume-layout">
+  <div class="resume-main">
+    <section aria-labelledby="focus-title">
+      <h2 class="section-title" id="focus-title">{{ t.resume.profileTitle }}</h2>
+      <ul class="focus-list">
+        {%- for item in t.resume.profileItems %}
+        <li>{{ item }}</li>
+        {%- endfor %}
+      </ul>
+    </section>
+
+    <section aria-labelledby="jobs-title">
+      <h2 class="section-title" id="jobs-title">{{ t.resume.experienceTitle }}</h2>
+      <ol class="jobs">
+        {%- for job in t.jobs %}
+        <li class="job">
+          <div class="job-side">
+            <span class="period">{{ job.period }}</span>
+            <span class="meta">{{ job.workType }}</span>
+          </div>
+          <div class="job-main">
+            <h3>{{ job.name }} <span class="role">{{ job.role }}</span></h3>
+            {%- for desc in job.descriptions %}
+            <div class="job-block">
+              <p>{{ desc.text }}</p>
+              <p class="meta">{{ t.resume.techLabel }}: {{ desc.tech }}</p>
+            </div>
+            {%- endfor %}
+          </div>
+        </li>
+        {%- endfor %}
+      </ol>
+    </section>
+  </div>
+
+  <aside class="resume-aside">
+    <section class="paper-card side-card" aria-labelledby="skills-title">
+      <h2 id="skills-title">{{ t.resume.skillsTitle }}</h2>
+      {%- for group in t.resume.skillGroups %}
+      <h3>{{ group.name }}</h3>
+      <div class="pill-cloud">
+        {%- for item in group.items %}
+        <span>{{ item }}</span>
+        {%- endfor %}
+      </div>
+      {%- endfor %}
+    </section>
+
+    <section class="paper-card side-card" aria-labelledby="edu-title">
+      <h2 id="edu-title">{{ t.resume.eduTitle }}</h2>
+      {%- for item in t.edu %}
+      <div class="edu-item">
+        <span class="period">{{ item.period }}</span>
+        <h3>{{ item.name }}</h3>
+        <p class="role">{{ item.role }}</p>
+        <p>{{ item.text }}</p>
+        <p class="edu-result">{{ item.result }}</p>
+      </div>
+      {%- endfor %}
+    </section>
+  </aside>
+</div>

@@ -1,0 +1,124 @@
+---
+eleventyExcludeFromCollections: true
+---
+{#- Источник для PDF-резюме (tools/generate-resume-pdf.mjs). На сайт не публикуется: адрес
+    появляется только при сборке с BUILD_RESUME_PRINT=1, см. print.11tydata.cjs. -#}
+{%- set t = i18n.ru -%}
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ t.meta.print.title }}</title>
+    <meta name="description" content="{{ t.meta.print.description }}">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="/css/resume-pdf.css">
+  </head>
+  <body class="resume-pdf-body">
+    <main class="resume-pdf" id="main">
+      <aside class="resume-pdf__aside" aria-label="{{ t.pdf.contact }}">
+        <figure class="resume-pdf__photo">
+          <img src="/img/portrait-pdf.jpg" alt="{{ t.person.name }}" width="336" height="336" decoding="sync">
+        </figure>
+
+        <div class="resume-pdf__aside-block">
+          <h2 class="resume-pdf__aside-title">{{ t.pdf.contact }}</h2>
+          <ul class="resume-pdf__contact">
+            <li>{{ t.person.location }}</li>
+            <li>
+              <span class="resume-pdf__label">{{ t.pdf.email }}</span>
+              <span class="resume-pdf__value">{{ site.contacts.email }}</span>
+            </li>
+            <li>
+              <span class="resume-pdf__label">{{ t.pdf.telegram }}</span>
+              <span class="resume-pdf__value">{{ site.contacts.telegramHandle }}</span>
+            </li>
+            <li>
+              <span class="resume-pdf__label">{{ t.pdf.github }}</span>
+              <span class="resume-pdf__value">CoderGosha</span>
+            </li>
+            <li>
+              <span class="resume-pdf__label">Web</span>
+              <span class="resume-pdf__value">{{ site.host }}</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="resume-pdf__aside-block">
+          <ul class="resume-pdf__stats">
+            {%- for stat in t.home.stats %}
+            <li>
+              <strong>{{ stat.value }}</strong>
+              <span>{{ stat.label }}</span>
+            </li>
+            {%- endfor %}
+          </ul>
+        </div>
+
+        <div class="resume-pdf__aside-block">
+          <h2 class="resume-pdf__aside-title">{{ t.pdf.stack }}</h2>
+          <div class="resume-pdf__pills">
+            {%- for group in t.resume.skillGroups %}{% if not loop.last %}
+            {%- for item in group.items %}
+            <span>{{ item }}</span>
+            {%- endfor %}
+            {%- endif %}{% endfor %}
+          </div>
+        </div>
+      </aside>
+
+      <div class="resume-pdf__content">
+        <div class="resume-pdf__intro">
+          <header class="resume-pdf__header">
+            <h1>{{ t.person.name }}</h1>
+            <p class="resume-pdf__role">{{ t.person.role }}</p>
+          </header>
+
+          <section class="resume-pdf__section">
+            <h2>{{ t.pdf.summary }}</h2>
+            <div class="resume-pdf__summary">
+              <p>{{ t.resume.lead | join(" ") }}</p>
+            </div>
+          </section>
+
+          <section class="resume-pdf__section">
+            <h2>{{ t.pdf.profile }}</h2>
+            <ul class="resume-pdf__list resume-pdf__list--compact">
+              {%- for item in t.resume.profileItems %}
+              <li>{{ item }}</li>
+              {%- endfor %}
+            </ul>
+          </section>
+        </div>
+
+        <section class="resume-pdf__section resume-pdf__section--experience">
+          <h2>{{ t.pdf.experience }}</h2>
+          <div class="resume-pdf__experience">
+            {%- for job in t.jobs %}
+            <article class="resume-pdf__job">
+              <h3>{{ job.name }}</h3>
+              <p class="resume-pdf__meta">{{ job.period }} · {{ job.role }} · {{ job.workType }}</p>
+              {%- for desc in job.descriptions %}
+              <div class="resume-pdf__job-block">
+                <p class="resume-pdf__job-text">{{ desc.text }}</p>
+                <p class="resume-pdf__job-tech"><span>{{ t.resume.techLabel }}:</span> {{ desc.tech }}</p>
+              </div>
+              {%- endfor %}
+            </article>
+            {%- endfor %}
+            {%- for item in t.edu %}
+            <article class="resume-pdf__job">
+              <h3>{{ item.name }}</h3>
+              <p class="resume-pdf__meta">{{ item.period }} · {{ item.role }}</p>
+              <div class="resume-pdf__job-block">
+                <p class="resume-pdf__job-text">{{ item.text }}</p>
+                <p class="resume-pdf__job-tech">{{ item.result }}</p>
+              </div>
+            </article>
+            {%- endfor %}
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

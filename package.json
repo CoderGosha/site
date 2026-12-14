@@ -1,0 +1,17 @@
+{
+  "name": "codergosha-site",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Personal site — Eleventy",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "eleventy --serve",
+    "build": "eleventy",
+    "check": "node --check eleventy.config.cjs"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.5"
+  }
+}

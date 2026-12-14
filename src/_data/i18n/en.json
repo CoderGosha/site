@@ -1,0 +1,281 @@
+{
+  "person": {
+    "name": "Igor Pakholkov",
+    "initials": "IP",
+    "role": "C# development team lead",
+    "location": "Saint Petersburg, Russia",
+    "portraitAlt": "Igor Pakholkov by the water"
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "navLabel": "Main navigation",
+    "homeLabel": "home",
+    "themeToDark": "Switch to dark theme",
+    "themeToLight": "Switch to light theme",
+    "factsLabel": "Key facts",
+    "platformsLabel": "Platforms",
+    "openInStore": "Open in the App Store",
+    "downloadPdf": "Download PDF (in Russian)",
+    "fullResume": "Full resume",
+    "contact": "Get in touch",
+    "allApps": "All apps and earlier projects →",
+    "telegram": "Telegram"
+  },
+  "nav": [
+    { "id": "home", "label": "Home", "path": "" },
+    { "id": "resume", "label": "Resume", "path": "resume/" },
+    { "id": "projects", "label": "Apps", "path": "projects/" },
+    { "id": "writeme", "label": "Contact", "path": "writeme/" }
+  ],
+  "meta": {
+    "ogImageAlt": "Igor Pakholkov — C# development team lead",
+    "home": {
+      "title": "Igor Pakholkov — C# development team lead",
+      "description": "I lead a team of six building the core of a food production automation system: Chestny ZNAK product marking and production equipment. 12 years in software development, my own iPhone apps."
+    },
+    "resume": {
+      "title": "Resume — Igor Pakholkov",
+      "description": "Resume of Igor Pakholkov: C# development team lead with 12 years in software development. .NET, Kafka, PostgreSQL, Docker, Chestny ZNAK product marking, hardware integration."
+    },
+    "projects": {
+      "title": "Apps — Igor Pakholkov",
+      "description": "DataMatrix Junior and WeALocal on the App Store. Earlier projects by Igor Pakholkov from 2014 to 2022."
+    },
+    "writeme": {
+      "title": "Contact — Igor Pakholkov",
+      "description": "How to reach Igor Pakholkov, C# development team lead: email, Telegram, LinkedIn and GitHub."
+    },
+    "notFound": {
+      "title": "Page not found — Igor Pakholkov",
+      "description": "This page does not exist. Check the address or go back to the home page."
+    }
+  },
+  "home": {
+    "kicker": "Saint Petersburg · .NET · product marking · manufacturing",
+    "title": "I’m Igor Pakholkov — C# development team lead",
+    "lead": "I lead a team of six building the core of a food production automation system: Chestny ZNAK product marking, production equipment and operator workstations.",
+    "leadMore": "12 years in software development — from real-time systems in metallurgy and high-load APIs to my own iPhone apps.",
+    "stats": [
+      { "value": "12 years", "label": "in software development" },
+      { "value": "since 2023", "label": "leading a development team" },
+      { "value": "3", "label": "apps of my own" }
+    ]
+  },
+  "now": {
+    "kicker": "Now · Gervig LLC, since 2023",
+    "title": "What I do now",
+    "lead": "Gervig builds a system that automates food production. I lead the team developing its core: I plan the work and run architecture meetings, code reviews and interviews.",
+    "itemsLabel": "What the team delivered over the past year",
+    "items": [
+      {
+        "title": "Product marking and traceability",
+        "points": [
+          "A store for marking codes, documents and operation history, with different retention periods.",
+          "Exchange with Chestny ZNAK: reports on putting goods into circulation, rejection analysis, resubmission, recovery of orders after connection failures.",
+          "The history of each item together with its packaging and documents — as cases are packed and unpacked.",
+          "Starting a mobile app for working with product marking."
+        ]
+      },
+      {
+        "title": "Production equipment",
+        "points": [
+          "Scales: stable weight readings at workstations.",
+          "Printers and automatic markers: print jobs, separate label layouts for items and cases, label editing.",
+          "Scanners and cameras: several codes in a single read, each one checked.",
+          "Links with conveyors and cranes, a marker simulator for the test bench."
+        ]
+      },
+      {
+        "title": "Operator workstations",
+        "points": [
+          "Consistent navigation and filters across reference, warehouse and production forms.",
+          "Clear errors and logs: support can match an error on screen with the exchange between the system and the device."
+        ]
+      },
+      {
+        "title": "Performance and maintenance",
+        "points": [
+          "Load testing: several stations at once and mass batch closing at shift change.",
+          "Automated checks when preparing a release; procedures for installation, upgrade and rollback."
+        ]
+      }
+    ]
+  },
+  "skills": {
+    "kicker": "Capabilities",
+    "title": "How I can help",
+    "feature": {
+      "kicker": "Bringing into the team now",
+      "title": "AI-assisted and agentic development",
+      "text": "I’m actively bringing AI-assisted and agentic development into the team: agents write and review code following the project’s rules, while architecture, reviews and releases stay with people.",
+      "points": [
+        "Claude Code / Codex and agents in the team’s daily work.",
+        "Project rules and memory, so agents don’t break agreements.",
+        "Code from agents goes through the same tests and reviews as developers’ code, and a person always makes the final call."
+      ]
+    },
+    "items": [
+      { "title": "Development team", "text": "Build and lead a .NET team: hiring, processes, reviews, people’s growth." },
+      { "title": "Architecture", "text": "Design an event-driven system on Kafka that holds up under load." },
+      { "title": "Product marking", "text": "Connect production to Chestny ZNAK and GS1: from the code on the line to the report." },
+      { "title": "Equipment", "text": "Integrate scales, printers, scanners and controllers, including closed protocols." },
+      { "title": "Apps", "text": "Take an iPhone app from idea to release on the App Store." },
+      { "title": "Infrastructure", "text": "Docker, CI/CD and in-house environments for development and testing." }
+    ],
+    "stack": ".NET · ASP.NET Core · EF Core · Kafka · PostgreSQL · Docker · Python · Swift / SwiftUI · Claude Code / Codex"
+  },
+  "apps": {
+    "kicker": "Own projects",
+    "title": "Apps",
+    "lead": "Alongside my main job, I build my own apps — from idea to release.",
+    "items": {
+      "datamatrix-junior": {
+        "meta": "iPhone · App Store",
+        "desc": "Reads, checks and creates GS1 product barcodes. Shows what the recipient will see when they scan the label. Works offline, no account needed."
+      },
+      "wealocal": {
+        "meta": "iPhone and iPad · App Store",
+        "desc": "Helps you understand why a website won’t open on your device: the check runs over the network you’re connected to right now."
+      }
+    }
+  },
+  "experience": {
+    "kicker": "Experience",
+    "title": "Where I’ve worked"
+  },
+  "jobs": [
+    {
+      "name": "Gervig LLC",
+      "period": "2023 — present",
+      "role": "C# development team lead",
+      "workType": "Remote",
+      "summary": "The core of a food production automation system, Chestny ZNAK product marking.",
+      "descriptions": [
+        {
+          "text": "I lead a team of six building the core of a food production automation system. Hardware integration, including undocumented binary protocols. Event-driven architecture and Kafka for fast, reliable messaging between services. Code reviews and mentoring, microservice optimization, load testing. Bringing AI-assisted and agentic development into the team.",
+          "tech": "ASP.NET Core, EF Core, PostgreSQL, Docker, Kafka, OpenSearch, CQRS, event-driven architecture"
+        }
+      ]
+    },
+    {
+      "name": "Engy",
+      "period": "2020 — 2023",
+      "role": "Lead backend developer",
+      "workType": "Remote",
+      "summary": "High-load APIs for a parcel locker network, moving the core to ASP.NET Core, a parcel locker client in Python.",
+      "descriptions": [
+        {
+          "text": "Built high-load ASP.NET Core APIs for a parcel locker delivery system and integrations with partners. Ported the core from ASP.NET to ASP.NET Core and developed new modules. Integration tests, speed and resource optimization. Supported the code on Windows (IIS + Docker) and Linux (Nginx + Docker), took part in designing the application and web service architecture.",
+          "tech": "ASP.NET Core, EF Core, Dapper, MSSQL, PostgreSQL, Docker, TFS, Git"
+        },
+        {
+          "text": "A pilot client for a Linux parcel locker: Python and Qt on an embedded system with limited resources. Cell management, bank payment processing, receiving and handing out parcels.",
+          "tech": "Python, SQLite, PySide, Raspberry Pi"
+        }
+      ]
+    },
+    {
+      "name": "PSS Software",
+      "period": "2018 — 2020",
+      "role": "Senior software engineer",
+      "workType": "Remote",
+      "summary": "An OPC UA Server, microservices for ticket sales, moving to .NET Core and Linux.",
+      "descriptions": [
+        {
+          "text": "Supported and developed an OPC UA Server (OPC Unified Architecture, .NET Standard) and ASP.NET Core microservices for a ticket sales system. Ported applications to .NET Core and ran them on Linux. Continuous delivery with Azure DevOps.",
+          "tech": "ASP.NET Core, EF Core, MSSQL, PostgreSQL, Docker, RabbitMQ, TFS, Git"
+        }
+      ]
+    },
+    {
+      "name": "Data Center Automation",
+      "period": "2014 — 2018",
+      "role": "Software engineer",
+      "workType": "Office",
+      "summary": "Real-time systems in metallurgy, data collection from scales and controllers.",
+      "descriptions": [
+        {
+          "text": "Developed real-time production systems for metallurgy: working with physical devices, data collection, production process analytics, modules of the metal tracking system. Designed, built and deployed a data collection system for weighing devices.",
+          "tech": "C#, C++, ASP.NET, EF, MVC, WCF, REST, SOAP, MSSQL, Oracle, JavaScript, Git, SVN"
+        }
+      ]
+    }
+  ],
+  "edu": [
+    {
+      "name": "Cherepovets State University",
+      "period": "2009 — 2014",
+      "role": "Software engineer (specialist degree)",
+      "text": "Software for computers and automated systems.",
+      "result": "Thesis: DataScales — a data collection system for weighing devices and controllers."
+    }
+  ],
+  "archive": {
+    "kicker": "Archive",
+    "title": "Earlier projects",
+    "lead": "Side projects and work projects from 2014–2022.",
+    "summary": "Show earlier projects",
+    "hint": "2014–2022 · 5 projects",
+    "items": [
+      { "period": "2022", "name": "Starline Lite", "text": "A Garmin watch app: car status and alarm control. Monkey C, a Flask proxy." },
+      { "period": "2018–2022", "name": "Classified ads notifier", "text": "Collects new listings and sends them to subscribers on Telegram. Python, Django, Selenium." },
+      { "period": "2018–2019", "name": "OPC UA Server", "text": "Modules for an open-source server: Web API, node storage and sync, performance. C#, ASP.NET Core." },
+      { "period": "2016", "name": "Warehouse: handheld terminal client/server", "text": "Tracking metal in a warehouse from handheld data terminals, working offline. C#, WCF, SQLite." },
+      { "period": "2014–2015", "name": "DataScales", "text": "Data collection from scales and controllers, reverse engineering a closed protocol. C++, Oracle." }
+    ]
+  },
+  "resume": {
+    "kicker": "Resume",
+    "lead": [
+      "Backend developer and development team lead with 12 years in the field. I currently lead the team building the core of a food production automation system. I specialize in high-load systems, hardware integration and event-driven architecture."
+    ],
+    "pdfLabel": "Download PDF (in Russian)",
+    "facts": [
+      { "label": "Experience", "value": "12 years in software development" },
+      { "label": "Now", "value": "C# development team lead, Gervig LLC" },
+      { "label": "Team", "value": "6 people" },
+      { "label": "Location", "value": "Saint Petersburg, Russia" }
+    ],
+    "profileTitle": "Focus areas",
+    "profileItems": [
+      "Leading the team that develops the core of a food production automation system.",
+      "Integration with the Chestny ZNAK marking system: serialization, aggregation, code buffering and data preparation for internal marking services.",
+      "Hardware integration and work with undocumented binary protocols.",
+      "Event-driven architecture and Kafka for fast, reliable messaging between services.",
+      "Code reviews, mentoring, microservice optimization and load testing.",
+      "Bringing AI-assisted and agentic development into the team."
+    ],
+    "skillsTitle": "Skills",
+    "skillGroups": [
+      { "name": "C# and .NET", "items": [".NET", "ASP.NET Core", "EF Core", "Dapper", "Web API", ".NET Framework → .NET Core"] },
+      { "name": "Architecture", "items": ["Event-driven", "Kafka", "RabbitMQ", "CQRS", "Microservices", "OpenSearch"] },
+      { "name": "Databases", "items": ["PostgreSQL", "MSSQL", "Oracle", "SQLite", "MongoDB"] },
+      { "name": "Python", "items": ["Django", "asyncio", "WebSocket", "Qt"] },
+      { "name": "Infrastructure", "items": ["Docker", "Docker Compose", "GitLab CI", "GitHub Actions"] },
+      { "name": "Apps and devices", "items": ["Swift", "SwiftUI", "Garmin Connect IQ", "Raspberry Pi", "Handheld terminals"] },
+      { "name": "AI in development", "items": ["Claude Code", "Codex", "Agentic development"] },
+      { "name": "Languages", "items": ["Russian — native", "English — B2"] }
+    ],
+    "experienceKicker": "Experience",
+    "experienceTitle": "Work experience",
+    "eduTitle": "Education",
+    "techLabel": "Technologies"
+  },
+  "projectsPage": {
+    "kicker": "Apps",
+    "title": "My own apps",
+    "lead": "Alongside my main job, I build my own apps — from idea to release."
+  },
+  "writeme": {
+    "kicker": "Contact",
+    "title": "Get in touch",
+    "lead": "Igor Pakholkov — C# development team lead, based in Saint Petersburg. Write to me and I’ll get back to you."
+  },
+  "notFound": {
+    "kicker": "404",
+    "title": "Page not found",
+    "lead": "Check the address or go back to the home page.",
+    "cta": "Go to home page"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "baseUrl": "https://codergosha.com",
+  "host": "codergosha.com",
+  "brand": "CoderGosha",
+  "metrikaId": 110892107,
+  "languages": [
+    {
+      "code": "ru",
+      "prefix": "",
+      "htmlLang": "ru",
+      "hreflang": "ru-RU",
+      "ogLocale": "ru_RU",
+      "label": "Русский",
+      "ogImage": "/img/og-cover.jpg"
+    },
+    {
+      "code": "en",
+      "prefix": "/en",
+      "htmlLang": "en",
+      "hreflang": "en",
+      "ogLocale": "en_US",
+      "label": "English",
+      "ogImage": "/img/og-cover-en.jpg"
+    }
+  ],
+  "contacts": {
+    "email": "coder.gosha@gmail.com",
+    "telegram": "https://t.me/CoderGosha",
+    "telegramHandle": "@CoderGosha",
+    "github": "https://github.com/CoderGosha",
+    "linkedin": "https://www.linkedin.com/in/codergosha/"
+  },
+  "resumePdf": {
+    "url": "/resume/resume_pakholkov_ru.pdf",
+    "filename": "ipakholkov_resume_ru.pdf",
+    "lang": "ru"
+  },
+  "apps": [
+    {
+      "id": "datamatrix-junior",
+      "name": "DataMatrix Junior",
+      "icon": "/img/apps/datamatrix-junior.png",
+      "storeUrl": "https://apps.apple.com/us/app/datamatrix-junior/id6824285024"
+    },
+    {
+      "id": "wealocal",
+      "name": "WeALocal",
+      "icon": "/img/apps/wealocal.png",
+      "storeUrl": "https://apps.apple.com/us/app/wealocal/id6790705626"
+    }
+  ]
+}

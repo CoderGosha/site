@@ -1,0 +1,41 @@
+---
+pagination:
+  data: site.languages
+  size: 1
+  alias: lang
+  addAllPagesToCollections: true
+permalink: "{{ lang.prefix }}/{{ pagePath }}"
+layout: base.njk
+pageId: projects
+pagePath: "projects/"
+---
+{%- set t = i18n[lang.code] -%}
+{%- from "app-card.njk" import appCard -%}
+
+<section class="page-hero">
+  <p class="kicker">{{ t.projectsPage.kicker }}</p>
+  <h1>{{ t.projectsPage.title }}</h1>
+  <p class="lead">{{ t.projectsPage.lead }}</p>
+</section>
+
+<div class="apps">
+  {%- for app in site.apps %}
+  {{ appCard(app, t.apps.items[app.id], t.ui) }}
+  {%- endfor %}
+</div>
+
+<section class="block" aria-labelledby="archive-title">
+  <div class="block-head">
+    <p class="kicker">{{ t.archive.kicker }}</p>
+    <h2 id="archive-title">{{ t.archive.title }}</h2>
+    <p class="lead">{{ t.archive.lead }}</p>
+  </div>
+  <details class="archive">
+    <summary>{{ t.archive.summary }} <span class="hint">{{ t.archive.hint }}</span></summary>
+    <ul class="archive-list">
+      {%- for item in t.archive.items %}
+      <li><span class="period">{{ item.period }}</span><strong>{{ item.name }}</strong><span>{{ item.text }}</span></li>
+      {%- endfor %}
+    </ul>
+  </details>
+</section>

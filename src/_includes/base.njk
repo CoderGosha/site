@@ -1,0 +1,85 @@
+{%- set t = i18n[lang.code] -%}
+{%- set m = t.meta[pageId] -%}
+{%- set selfUrl = site.baseUrl + page.url -%}
+{%- set ogImage = site.baseUrl + lang.ogImage -%}
+<!doctype html>
+<html lang="{{ lang.htmlLang }}" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ m.title }}</title>
+  <meta name="description" content="{{ m.description }}">
+  <script>
+    // Тема до отрисовки: выбор посетителя, иначе тема системы. Без JavaScript — светлая.
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("cg-theme"); } catch (e) {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161a19" media="(prefers-color-scheme: dark)">
+  {%- if noindex %}
+  <meta name="robots" content="noindex, follow">
+  {%- else %}
+  <link rel="canonical" href="{{ selfUrl }}">
+  {%- for alt in site.languages %}
+  <link rel="alternate" hreflang="{{ alt.hreflang }}" href="{{ site.baseUrl }}{{ alt.prefix }}/{{ pagePath }}">
+  {%- endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ site.baseUrl }}/{{ pagePath }}">
+  {%- endif %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=PT+Serif:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+
+  <meta property="og:type" content="{{ ogType or 'website' }}">
+  <meta property="og:site_name" content="{{ site.brand }}">
+  <meta property="og:locale" content="{{ lang.ogLocale }}">
+  <meta property="og:url" content="{{ selfUrl }}">
+  <meta property="og:title" content="{{ m.title }}">
+  <meta property="og:description" content="{{ m.description }}">
+  <meta property="og:image" content="{{ ogImage }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ t.meta.ogImageAlt }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ m.title }}">
+  <meta name="twitter:description" content="{{ m.description }}">
+  <meta name="twitter:image" content="{{ ogImage }}">
+  <meta name="twitter:image:alt" content="{{ t.meta.ogImageAlt }}">
+  {%- set person = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": t.person.name,
+    "alternateName": site.brand,
+    "jobTitle": t.person.role,
+    "url": site.baseUrl + lang.prefix + "/",
+    "image": site.baseUrl + "/img/portrait.jpg",
+    "email": "mailto:" + site.contacts.email,
+    "address": { "@type": "PostalAddress", "addressLocality": "Saint Petersburg", "addressCountry": "RU" },
+    "sameAs": [site.contacts.github, site.contacts.linkedin, site.contacts.telegram]
+  } %}
+  <script type="application/ld+json">{{ person | jsonLd | safe }}</script>
+</head>
+<body>
+  <a class="skip" href="#main">{{ t.ui.skip }}</a>
+  {% include "icons.njk" %}
+  <div class="site-shell">
+    {% include "header.njk" %}
+    <main id="main" class="{{ mainClass or 'content-page' }}">
+      {{ content | safe }}
+    </main>
+    {% include "footer.njk" %}
+  </div>
+  <script src="/js/site.js" defer></script>
+  {% include "metrika.njk" %}
+</body>
+</html>

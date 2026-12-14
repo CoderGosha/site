@@ -1,0 +1,17 @@
+{
+  "name": "codergosha-site-tools",
+  "private": true,
+  "description": "Ручные инструменты сайта: портрет, иконки, OG-картинки, PDF-резюме. В обычную сборку не входят.",
+  "type": "module",
+  "scripts": {
+    "portrait:web": "node optimize-portrait.mjs",
+    "portrait:pdf": "node prepare-portrait-pdf.mjs",
+    "icons": "node generate-icons.mjs",
+    "og:image": "node generate-og-image.mjs",
+    "resume:pdf": "node prepare-portrait-pdf.mjs && node generate-resume-pdf.mjs"
+  },
+  "dependencies": {
+    "puppeteer": "^24.8.2",
+    "sharp": "^0.35.3"
+  }
+}

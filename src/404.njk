@@ -1,0 +1,23 @@
+---
+pagination:
+  data: site.languages
+  size: 1
+  alias: lang
+  addAllPagesToCollections: true
+permalink: "{{ lang.prefix }}/{{ pagePath }}"
+layout: base.njk
+pageId: notFound
+pagePath: "404.html"
+noindex: true
+eleventyExcludeFromCollections: true
+---
+{%- set t = i18n[lang.code] -%}
+
+<section class="page-hero">
+  <p class="kicker">{{ t.notFound.kicker }}</p>
+  <h1>{{ t.notFound.title }}</h1>
+  <p class="lead">{{ t.notFound.lead }}</p>
+  <div class="action-row">
+    <a class="btn primary" href="{{ lang.prefix }}/">{{ t.notFound.cta }}</a>
+  </div>
+</section>

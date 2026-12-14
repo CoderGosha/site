@@ -1,0 +1,6 @@
+_archive_bio
+design/
+node_modules
+tools/node_modules
+dist
+.DS_Store

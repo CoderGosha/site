@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Эскизы — codergosha.com</title>
+  <link rel="stylesheet" href="sketch.css">
+  <link rel="stylesheet" href="themes.css">
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("cg-theme"); } catch (e) {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <style>
+    .sk-index { max-width: 880px; }
+    .sk-steps { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
+    .sk-steps li {
+      display: grid;
+      grid-template-columns: 70px minmax(0, 1fr) auto;
+      gap: 6px 24px;
+      align-items: baseline;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .sk-steps h3 { margin: 0; }
+    .sk-steps p { margin: 4px 0 0; color: var(--ink-soft); font-size: 0.95rem; }
+    .sk-status { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
+    .sk-status.ready { color: var(--accent); }
+    .sk-index .clean { margin: 0; padding-left: 20px; color: var(--ink-soft); }
+    .sk-index .clean li + li { margin-top: 6px; }
+    .sk-themes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .sk-theme { display: grid; gap: 10px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); padding: 20px; }
+    .sk-theme h3 { margin: 0; }
+    .sk-theme p { margin: 0; color: var(--ink-soft); font-size: 0.93rem; }
+    .sk-swatches { display: flex; gap: 6px; }
+    .sk-swatches span { width: 34px; height: 34px; border-radius: 8px; border: 1px solid rgba(0, 0, 0, 0.12); }
+    .sk-theme a { justify-self: start; color: var(--accent); font-weight: 650; }
+    @media (max-width: 640px) {
+      .sk-steps li { grid-template-columns: 1fr; }
+      .sk-themes { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <main class="sk-index">
+      <section>
+        <p class="kicker">Эскизы · ветка design-sketches</p>
+        <h1>Новый сайт-визитка</h1>
+        <p class="lead">Эскизы страниц до переделки сайта. Сам сайт и его сборка не меняются, эскизы живут отдельно в папке <code>sketches/</code>. Основание — анализ в <code>docs/site-analysis.md</code>.</p>
+        <p class="meta">С 29.11.2026 сайт собран по этим эскизам, и дальнейшие правки идут прямо в <code>src/</code>. Эскизы остаются как история решений и не обновляются.</p>
+      </section>
+
+      <section class="block">
+        <div class="block-head">
+          <h2>Визуальный стиль</h2>
+          <p class="lead">Решено: светлая тема «Бумага» и тёмная «Графит» с переключателем в шапке. По умолчанию тема как в системе. Шрифты и форма в обеих темах одни, меняются только цвета (<code>themes.css</code>).</p>
+        </div>
+        <div class="sk-themes">
+          <article class="sk-theme">
+            <div class="sk-swatches" aria-hidden="true"><span style="background:#f3f0e8"></span><span style="background:#fbfaf6"></span><span style="background:#064f4f"></span><span style="background:#151813"></span></div>
+            <h3>Светлая — «Бумага»</h3>
+            <p>Тёплая бумага, глубокий бирюзовый, заголовки с засечками (PT Serif). Нынешний стиль сайта.</p>
+            <a href="home.html?theme=light">Открыть →</a>
+          </article>
+          <article class="sk-theme">
+            <div class="sk-swatches" aria-hidden="true"><span style="background:#0f1211"></span><span style="background:#161a19"></span><span style="background:#72d3c2"></span><span style="background:#ecebe6"></span></div>
+            <h3>Тёмная — «Графит»</h3>
+            <p>Графитовый фон, мятный акцент. Те же шрифты и сетка, что у светлой.</p>
+            <a href="home.html?theme=dark">Открыть →</a>
+          </article>
+        </div>
+        <p class="meta">Отклонены: «Маркировка» (белый, чёрный, оранжевый, IBM Plex) и «Север» (холодный светлый, тёмно-синий). Остались в истории ветки, коммит b9f958f.</p>
+      </section>
+
+      <section class="block">
+        <div class="block-head">
+          <h2>Шаги</h2>
+          <p class="lead">Каждый шаг — отдельный коммит. Следующий начинаем после правок к предыдущему.</p>
+        </div>
+        <ol class="sk-steps">
+          <li>
+            <span class="meta">шаг 1</span>
+            <div><h3><a href="home.html">Главная</a></h3><p>Первый экран, «Чем занимаюсь сейчас» по итогам команды за год, «Чем могу быть полезен», приложения, опыт, свёрнутые ранние проекты.</p></div>
+            <span class="sk-status ready">1.4 · темы и ИИ-блок</span>
+          </li>
+          <li>
+            <span class="meta">шаг 2</span>
+            <div><h3>Приложения</h3><p>Страница <code>/projects/</code>: карточки приложений подробнее, внизу архив ранних проектов.</p></div>
+            <span class="sk-status">дальше</span>
+          </li>
+          <li>
+            <span class="meta">шаг 3</span>
+            <div><h3>Контакты и резюме</h3><p>Каналы связи; резюме в новом оформлении.</p></div>
+            <span class="sk-status">дальше</span>
+          </li>
+          <li>
+            <span class="meta">шаг 4</span>
+            <div><h3>Английская версия и телефон</h3><p>Те же страницы на английском, проверка на узком экране.</p></div>
+            <span class="sk-status">дальше</span>
+          </li>
+        </ol>
+      </section>
+
+      <section class="block">
+        <div class="block-head">
+          <h2>Отложено</h2>
+        </div>
+        <ul class="clean">
+          <li><strong>Telegram-канал.</strong> Канала пока нет, поэтому на эскизах его нет. Когда появится — блок на главной, кнопка на первом экране и строка в контактах; план в <code>docs/site-analysis.md</code>, раздел 8. Стили блока уже лежат в <code>sketch.css</code>.</li>
+          <li><strong>Цифры о работе.</strong> Строку «разработчиков / сервисов / кодов в сутки» пока не показываем. Размер команды (6 человек) — текстом на первом экране.</li>
+        </ul>
+      </section>
+
+      <section class="block">
+        <div class="block-head">
+          <h2>Как смотреть и править</h2>
+        </div>
+        <ul class="clean">
+          <li>Жёлтые пометки с номерами объясняют решения и открытые вопросы. Их можно скрыть в панели справа внизу.</li>
+          <li>В той же панели можно выбрать вариант заголовка и скрыть отдельные блоки.</li>
+          <li>Текст, подчёркнутый пунктиром, пока неизвестен.</li>
+          <li>Правки можно присылать словами («в блоке 5 поменяй…») или менять прямо в HTML: тексты лежат в разметке как есть.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

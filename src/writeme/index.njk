@@ -1,0 +1,35 @@
+---
+pagination:
+  data: site.languages
+  size: 1
+  alias: lang
+  addAllPagesToCollections: true
+permalink: "{{ lang.prefix }}/{{ pagePath }}"
+layout: base.njk
+pageId: writeme
+pagePath: "writeme/"
+---
+{%- set t = i18n[lang.code] -%}
+{%- set channels = [
+  { "icon": "email", "url": "mailto:" + site.contacts.email, "label": site.contacts.email },
+  { "icon": "telegram", "url": site.contacts.telegram, "label": site.contacts.telegramHandle },
+  { "icon": "linkedin", "url": site.contacts.linkedin, "label": "linkedin.com/in/codergosha" },
+  { "icon": "github", "url": site.contacts.github, "label": "github.com/CoderGosha" }
+] -%}
+
+<section class="page-hero">
+  <p class="kicker">{{ t.writeme.kicker }}</p>
+  <h1>{{ t.writeme.title }}</h1>
+  <p class="lead">{{ t.writeme.lead }}</p>
+</section>
+
+<section class="paper-card contact-card">
+  <div class="contact-list">
+    {%- for channel in channels %}
+    <a class="contact-link" href="{{ channel.url }}">
+      <span class="link-icon-box" aria-hidden="true"><svg class="icon"><use href="#i-{{ channel.icon }}"/></svg></span>
+      <span>{{ channel.label }}</span>
+    </a>
+    {%- endfor %}
+  </div>
+</section>

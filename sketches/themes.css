@@ -1,0 +1,45 @@
+/*
+ * Темы сайта (решено 29.11.2026).
+ * Светлая — «Бумага», нынешний стиль: значения по умолчанию в sketch.css (:root).
+ * Тёмная — цвета «Графита»; шрифты и форма те же, что у светлой, меняются только цвета.
+ *
+ * Тема включается атрибутом data-theme="light" | "dark" на <html>. Его ставит маленький
+ * скрипт в <head> до отрисовки: сохранённый выбор посетителя, иначе тема системы
+ * (prefers-color-scheme). Без JavaScript показывается светлая тема.
+ *
+ * Отклонённые варианты «Маркировка» и «Север» — в истории ветки (коммит b9f958f)
+ * и в docs/site-analysis.md, раздел 3.4.
+ */
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0f1211;
+  --paper: #161a19;
+  --paper-soft: #1c2120;
+  --ink: #ecebe6;
+  --ink-soft: #c5c8c1;
+  --muted: #8e968f;
+  --border: #2a312f;
+  --border-strong: #3e4744;
+  --accent: #72d3c2;
+  --accent-dark: #93e2d5;
+  --accent-soft: rgba(114, 211, 194, 0.12);
+  --on-accent: #0b1514;
+  --card: rgba(255, 255, 255, 0.025);
+  --grid-line: rgba(255, 255, 255, 0.035);
+  --page-bg:
+    radial-gradient(circle at 15% 0%, rgba(114, 211, 194, 0.1), transparent 32rem),
+    radial-gradient(circle at 90% 20%, rgba(120, 140, 255, 0.06), transparent 30rem),
+    linear-gradient(180deg, #121615 0%, var(--bg) 60%);
+  --shell-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.035), transparent 40%), var(--paper);
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+  --portrait-bg: #1c2120;
+  --portrait-overlay:
+    linear-gradient(180deg, rgba(10, 13, 12, 0) 40%, rgba(10, 13, 12, 0.35)),
+    linear-gradient(90deg, rgba(114, 211, 194, 0.08), transparent 50%);
+  --store-bg: #ecebe6;
+  --store-ink: #0f1211;
+  --rail-bg: #0b0d0c;
+  --rail-ink: #ecebe6;
+}
