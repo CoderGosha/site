@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Igor Pakholkov — C# development team lead</title>
+  <meta name="description" content="I lead a team of six building the core of a food production automation system: Chestny ZNAK product marking and production equipment. 12 years in software development, my own iPhone apps.">
+  <script>
+    // Тема до отрисовки: выбор посетителя, иначе тема системы. Без JavaScript — светлая.
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("cg-theme"); } catch (e) {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfaf6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161a19" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://codergosha.com/en/">
+  <link rel="alternate" hreflang="ru-RU" href="https://codergosha.com/">
+  <link rel="alternate" hreflang="en" href="https://codergosha.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://codergosha.com/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=PT+Serif:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="CoderGosha">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://codergosha.com/en/">
+  <meta property="og:title" content="Igor Pakholkov — C# development team lead">
+  <meta property="og:description" content="I lead a team of six building the core of a food production automation system: Chestny ZNAK product marking and production equipment. 12 years in software development, my own iPhone apps.">
+  <meta property="og:image" content="https://codergosha.com/img/og-cover-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Igor Pakholkov — C# development team lead">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Igor Pakholkov — C# development team lead">
+  <meta name="twitter:description" content="I lead a team of six building the core of a food production automation system: Chestny ZNAK product marking and production equipment. 12 years in software development, my own iPhone apps.">
+  <meta name="twitter:image" content="https://codergosha.com/img/og-cover-en.jpg">
+  <meta name="twitter:image:alt" content="Igor Pakholkov — C# development team lead">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Igor Pakholkov","alternateName":"CoderGosha","jobTitle":"C# development team lead","url":"https://codergosha.com/en/","image":"https://codergosha.com/img/portrait.jpg","email":"mailto:coder.gosha@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Saint Petersburg","addressCountry":"RU"},"sameAs":["https://github.com/CoderGosha","https://www.linkedin.com/in/codergosha/","https://t.me/CoderGosha"]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-telegram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 4.5 3.8 11.1c-.9.4-.9 1.6.1 1.9l4.6 1.4 1.8 5.6c.3.9 1.5.9 1.8 0l1.3-4.2 4.9 3.6c.7.5 1.6-.1 1.4-.9L21.5 4.5z"/><path d="M9.2 13.2 15 17"/></symbol>
+  <symbol id="i-email" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 11v5M8 8v.01M12 16v-3c0-1.1.9-2 2-2s2 .9 2 2v3"/></symbol>
+  <symbol id="i-location" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z"/><circle cx="12" cy="11" r="2.25"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+</svg>
+
+  <div class="site-shell">
+    <header class="site-header">
+  <a class="brand" href="/en/" aria-label="Igor Pakholkov, home">
+    <span class="brand-logo" aria-hidden="true">IP</span>
+    <span class="brand-copy">
+      <strong>Igor Pakholkov</strong>
+      <em>C# development team lead</em>
+    </span>
+  </a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <nav class="menu" id="site-menu" aria-label="Main navigation">
+    <a href="/en/" aria-current="page">Home</a>
+    <a href="/en/resume/">Resume</a>
+    <a href="/en/projects/">Apps</a>
+    <a href="/en/writeme/">Contact</a>
+    <a class="menu-lang" href="/" hreflang="ru-RU" lang="ru">Русский</a>
+  </nav>
+  <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme" title="Switch to dark theme" data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+    <svg class="icon i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+    <svg class="icon i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+  </button>
+</header>
+
+    <main id="main" class="home-main">
+      <section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="kicker">Saint Petersburg · .NET · product marking · manufacturing</p>
+    <h1 id="hero-title">I’m Igor Pakholkov — C# development team lead</h1>
+    <div class="accent-line" aria-hidden="true"></div>
+    <p class="lead">I lead a team of six building the core of a food production automation system: Chestny ZNAK product marking, production equipment and operator workstations.</p>
+    <p class="lead">12 years in software development — from real-time systems in metallurgy and high-load APIs to my own iPhone apps.</p>
+
+    <div class="action-row">
+      <a class="btn primary" href="/en/writeme/">Get in touch</a>
+      <a class="btn secondary" href="/en/resume/">Resume</a>
+    </div>
+
+    <ul class="stats" aria-label="Key facts">
+      <li><strong>12 years</strong><span>in software development</span></li>
+      <li><strong>since 2023</strong><span>leading a development team</span></li>
+      <li><strong>3</strong><span>apps of my own</span></li>
+    </ul>
+  </div>
+
+  <figure class="portrait">
+    <picture>
+      <source srcset="/img/portrait.avif" type="image/avif">
+      <source srcset="/img/portrait.webp" type="image/webp">
+      <img src="/img/portrait.jpg" alt="Igor Pakholkov by the water" width="640" height="800" fetchpriority="high" decoding="async">
+    </picture>
+  </figure>
+</section>
+
+<section class="block" id="now" aria-labelledby="now-title">
+  <div class="block-head">
+    <p class="kicker">Now · Gervig LLC, since 2023</p>
+    <h2 id="now-title">What I do now</h2>
+    <p class="lead">Gervig builds a system that automates food production. I lead the team developing its core: I plan the work and run architecture meetings, code reviews and interviews.</p>
+  </div>
+
+  <p class="group-label">What the team delivered over the past year</p>
+  <div class="focus-grid">
+    <article class="focus-card">
+      <span class="index">01</span>
+      <h3>Product marking and traceability</h3>
+      <ul>
+        <li>A store for marking codes, documents and operation history, with different retention periods.</li>
+        <li>Exchange with Chestny ZNAK: reports on putting goods into circulation, rejection analysis, resubmission, recovery of orders after connection failures.</li>
+        <li>The history of each item together with its packaging and documents — as cases are packed and unpacked.</li>
+        <li>Starting a mobile app for working with product marking.</li>
+      </ul>
+    </article>
+    <article class="focus-card">
+      <span class="index">02</span>
+      <h3>Production equipment</h3>
+      <ul>
+        <li>Scales: stable weight readings at workstations.</li>
+        <li>Printers and automatic markers: print jobs, separate label layouts for items and cases, label editing.</li>
+        <li>Scanners and cameras: several codes in a single read, each one checked.</li>
+        <li>Links with conveyors and cranes, a marker simulator for the test bench.</li>
+      </ul>
+    </article>
+    <article class="focus-card">
+      <span class="index">03</span>
+      <h3>Operator workstations</h3>
+      <ul>
+        <li>Consistent navigation and filters across reference, warehouse and production forms.</li>
+        <li>Clear errors and logs: support can match an error on screen with the exchange between the system and the device.</li>
+      </ul>
+    </article>
+    <article class="focus-card">
+      <span class="index">04</span>
+      <h3>Performance and maintenance</h3>
+      <ul>
+        <li>Load testing: several stations at once and mass batch closing at shift change.</li>
+        <li>Automated checks when preparing a release; procedures for installation, upgrade and rollback.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="block" id="skills" aria-labelledby="skills-title">
+  <div class="block-head">
+    <p class="kicker">Capabilities</p>
+    <h2 id="skills-title">How I can help</h2>
+  </div>
+
+  <article class="skills-feature">
+    <p class="kicker">Bringing into the team now</p>
+    <div>
+      <h3>AI-assisted and agentic development</h3>
+      <p>I’m actively bringing AI-assisted and agentic development into the team: agents write and review code following the project’s rules, while architecture, reviews and releases stay with people.</p>
+    </div>
+    <ul class="feature-points">
+      <li>Claude Code / Codex and agents in the team’s daily work.</li>
+      <li>Project rules and memory, so agents don’t break agreements.</li>
+      <li>Code from agents goes through the same tests and reviews as developers’ code, and a person always makes the final call.</li>
+    </ul>
+  </article>
+
+  <ul class="skills">
+    <li><h3>Development team</h3><p>Build and lead a .NET team: hiring, processes, reviews, people’s growth.</p></li>
+    <li><h3>Architecture</h3><p>Design an event-driven system on Kafka that holds up under load.</p></li>
+    <li><h3>Product marking</h3><p>Connect production to Chestny ZNAK and GS1: from the code on the line to the report.</p></li>
+    <li><h3>Equipment</h3><p>Integrate scales, printers, scanners and controllers, including closed protocols.</p></li>
+    <li><h3>Apps</h3><p>Take an iPhone app from idea to release on the App Store.</p></li>
+    <li><h3>Infrastructure</h3><p>Docker, CI/CD and in-house environments for development and testing.</p></li>
+  </ul>
+  <p class="stack-line">.NET · ASP.NET Core · EF Core · Kafka · PostgreSQL · Docker · Python · Swift / SwiftUI · Claude Code / Codex</p>
+</section>
+
+<section class="block" id="apps" aria-labelledby="apps-title">
+  <div class="block-head">
+    <p class="kicker">Own projects</p>
+    <h2 id="apps-title">Apps</h2>
+    <p class="lead">Alongside my main job, I build my own apps — from idea to release.</p>
+  </div>
+
+  <div class="apps">
+    
+<article class="app-card">
+  <div class="app-top">
+    <img class="app-icon" src="/img/apps/datamatrix-junior.png" alt="" width="60" height="60" loading="lazy" decoding="async">
+    <div>
+      <h3>DataMatrix Junior</h3>
+      <p class="meta">iPhone · App Store</p>
+    </div>
+  </div>
+  <p class="desc">Reads, checks and creates GS1 product barcodes. Shows what the recipient will see when they scan the label. Works offline, no account needed.</p>
+  <a class="store-btn" href="https://apps.apple.com/us/app/datamatrix-junior/id6824285024">Open in the App Store <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+</article>
+
+    
+<article class="app-card">
+  <div class="app-top">
+    <img class="app-icon" src="/img/apps/wealocal.png" alt="" width="60" height="60" loading="lazy" decoding="async">
+    <div>
+      <h3>WeALocal</h3>
+      <p class="meta">iPhone and iPad · App Store</p>
+    </div>
+  </div>
+  <p class="desc">Helps you understand why a website won’t open on your device: the check runs over the network you’re connected to right now.</p>
+  <a class="store-btn" href="https://apps.apple.com/us/app/wealocal/id6790705626">Open in the App Store <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+</article>
+
+  </div>
+
+  <a class="more-link" href="/en/projects/">All apps and earlier projects →</a>
+</section>
+
+<section class="block" id="experience" aria-labelledby="experience-title">
+  <div class="block-head">
+    <p class="kicker">Experience</p>
+    <h2 id="experience-title">Where I’ve worked</h2>
+  </div>
+
+  <ol class="timeline">
+    <li>
+      <span class="period">2023 — present</span>
+      <h3>Gervig LLC <span class="role">C# development team lead</span></h3>
+      <p>The core of a food production automation system, Chestny ZNAK product marking.</p>
+    </li>
+    <li>
+      <span class="period">2020 — 2023</span>
+      <h3>Engy <span class="role">Lead backend developer</span></h3>
+      <p>High-load APIs for a parcel locker network, moving the core to ASP.NET Core, a parcel locker client in Python.</p>
+    </li>
+    <li>
+      <span class="period">2018 — 2020</span>
+      <h3>PSS Software <span class="role">Senior software engineer</span></h3>
+      <p>An OPC UA Server, microservices for ticket sales, moving to .NET Core and Linux.</p>
+    </li>
+    <li>
+      <span class="period">2014 — 2018</span>
+      <h3>Data Center Automation <span class="role">Software engineer</span></h3>
+      <p>Real-time systems in metallurgy, data collection from scales and controllers.</p>
+    </li>
+  </ol>
+
+  <div class="action-row">
+    <a class="btn secondary" href="/en/resume/">Full resume</a>
+    <a class="btn text" href="/resume/resume_pakholkov_ru.pdf" download="ipakholkov_resume_ru.pdf" hreflang="ru"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download PDF (in Russian)</a>
+  </div>
+</section>
+
+    </main>
+    <footer class="contact-rail">
+  <span><svg class="icon" aria-hidden="true"><use href="#i-location"/></svg>Saint Petersburg, Russia</span>
+  <a href="mailto:coder.gosha@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-email"/></svg>coder.gosha@gmail.com</a>
+  <a href="https://github.com/CoderGosha"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+  <a href="https://t.me/CoderGosha"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg>Telegram</a>
+</footer>
+
+  </div>
+  <script src="/js/site.js" defer></script>
+  <!-- Яндекс.Метрика: только на боевом домене, чтобы локальные запуски не попадали в статистику. -->
+<script>
+  if (location.hostname === "codergosha.com") {
+    (function (m, e, t, r, i, k, a) {
+      m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
+      m[i].l = 1 * new Date();
+      for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) { return; } }
+      k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a);
+    })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js?id=110892107", "ym");
+
+    ym(110892107, "init", { ssr: true, webvisor: true, clickmap: true, referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
+  }
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/110892107" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://codergosha.com/</loc>
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://codergosha.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://codergosha.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://codergosha.com/"/>
+  </url>
+  <url>
+    <loc>https://codergosha.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://codergosha.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://codergosha.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://codergosha.com/"/>
+  </url>
+  <url>
+    <loc>https://codergosha.com/en/projects/</loc>
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://codergosha.com/projects/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://codergosha.com/en/projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://codergosha.com/projects/"/>
+  </url>
+  <url>
+    <loc>https://codergosha.com/en/resume/</loc>
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://codergosha.com/resume/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://codergosha.com/en/resume/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://codergosha.com/resume/"/>
+  </url>
+  <url>
+    <loc>https://codergosha.com/en/writeme/</loc>
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://codergosha.com/writeme/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://codergosha.com/en/writeme/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://codergosha.com/writeme/"/>
+  </url>
+  <url>
+    <loc>https://codergosha.com/projects/</loc>
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://codergosha.com/projects/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://codergosha.com/en/projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://codergosha.com/projects/"/>
+  </url>
+  <url>
+    <loc>https://codergosha.com/resume/</loc>
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://codergosha.com/resume/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://codergosha.com/en/resume/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://codergosha.com/resume/"/>
+  </url>
+  <url>
+    <loc>https://codergosha.com/writeme/</loc>
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://codergosha.com/writeme/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://codergosha.com/en/writeme/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://codergosha.com/writeme/"/>
+  </url>
+</urlset>
